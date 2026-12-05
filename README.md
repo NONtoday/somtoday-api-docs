@@ -29,7 +29,6 @@ In case you have any questions about the docs or want to chat with other, you ca
   - [Fetching information](#fetching-information)
     - [Current student(s): `GET /rest/v1/leerlingen`](#current-students-get-restv1leerlingen)
     - [Student by ID: `GET /rest/v1/leerlingen/[id]`](#student-by-id-get-restv1leerlingenid)
-    - [Caregivers (only works on caregiver accounts) `GET /rest/v1/verzorgers`](#caregivers-only-works-on-caregiver-accounts-get-restv1verzorgers)
     - [Schedule: `GET /rest/v1/afspraakitems/[student-id]/jaar/[year]/week/[week]`](#schedule-get-restv1afspraakitemsstudent-idjaaryearweekweek)
     - [Absence Reports: `GET /rest/v1/absentiemeldingen`](#absence-reports-get-restv1absentiemeldingen)
     - [Study Guides: `GET /rest/v1/studiewijzers`](#study-guides-get-restv1studiewijzers)
@@ -39,6 +38,9 @@ In case you have any questions about the docs or want to chat with other, you ca
     - [Vakkeuzes: `GET /rest/v1/vakkeuzes`](#vakkeuzes-get-restv1vakkeuzes)
     - [Waarnemingen: `GET /rest/v1/waarnemingen`](#waarnemingen-get-restv1waarnemingen)
     - [Maatregelen `GET /rest/v1/maatregeltoekenningen`](#maatregelen-get-restv1maatregeltoekenningen)
+    - [Consents: `GET /rest/v1/toestemming`](#consents-get-restv1toestemming)
+    - [Mark consents as read: `POST /rest/v1/toestemming/markeer-gelezen`](#mark-consents-as-read-post-restv1toestemmingmarkeer-gelezen)
+    - [Update a consent: `PUT /rest/v1/toestemming/[student-id]/[consent-uuid]`](#update-a-consent-put-restv1toestemmingstudent-idconsent-uuid)
     - [Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens`](#schoolgegevens-get-restv1idschoolgegevens)
     - [Vakanties: `GET /rest/v1/vakanties/leerling/[id]`](#vakanties-get-restv1vakantiesleerlingid)
     - [ICalendar: `GET /rest/v1/icalendar`](#icalendar-get-restv1icalendar)
@@ -56,18 +58,19 @@ In case you have any questions about the docs or want to chat with other, you ca
     - [2. Homework Made `PUT /rest/v1/swigemaakt/cou`](Homework.md#2-homework-made-put-restv1swigemaaktcou)
   - [Assignments](Assignments.md)
     - [Get submission details: `GET /rest/v1/studiewijzeritemdagtoekenningen/inleverdetails/[id]`](Assignments.md#get-submission-details-get-restv1studiewijzeritemdagtoekenningeninleverdetailsid)
-    - [Step 1 — register the file: `POST /rest/v1/gcs/upload`](Assignments.md#step-1--register-the-file-post-restv1gcsupload)
-    - [Step 2 — upload the file: `PUT [the url from step 1]`](Assignments.md#step-2--upload-the-file-put-the-url-from-step-1)
-    - [Step 3 — finalize the submission: `POST /rest/v1/studiewijzeritemdagtoekenningen/[id]/inleveren`](Assignments.md#step-3--finalize-the-submission-post-restv1studiewijzeritemdagtoekenningenidinleveren)
+    - [Step 1: register the file: `POST /rest/v1/gcs/upload`](Assignments.md#step-1--register-the-file-post-restv1gcsupload)
+    - [Step 2: upload the file: `PUT [the url from step 1]`](Assignments.md#step-2--upload-the-file-put-the-url-from-step-1)
+    - [Step 3: finalize the submission: `POST /rest/v1/studiewijzeritemdagtoekenningen/[id]/inleveren`](Assignments.md#step-3--finalize-the-submission-post-restv1studiewijzeritemdagtoekenningenidinleveren)
     - [List assignments with a submission period: `GET /rest/v1/studiewijzeritemdagtoekenningen`](Assignments.md#list-assignments-with-a-submission-period-get-restv1studiewijzeritemdagtoekenningen)
     - [Withdraw a submission: `DELETE /rest/v1/studiewijzeritemdagtoekenningen/inlevering/[inleveringId]`](Assignments.md#withdraw-a-submission-delete-restv1studiewijzeritemdagtoekenningeninleveringinleveringid)
   - [Messages](Messages.md)
     - [Message recipients: `GET /rest/v1/medewerkers/ontvangers`](Messages.md#message-recipients-get-restv1medewerkersontvangers)
     - [Messages (conversations): `GET /rest/v1/boodschappen/conversaties`](Messages.md#messages-conversations-get-restv1boodschappenconversaties)
     - [Reply to a message: `POST /rest/v1/verstuurdbericht/reactie?alsConversatieBoodschap=true`](Messages.md#reply-to-a-message-post-restv1verstuurdberichtreactiealsconversatieboodschaptrue)
-  - [Ouderavond](Ouderavond.md) (caregiver accounts only)
-    - [Get parent evening: `GET /rest/v1/ouderavond/[id]`](Ouderavond.md#get-parent-evening-get-restv1ouderavondid)
-    - [Submit parent evening choices: `POST /rest/v1/ouderavond/[id]`](Ouderavond.md#submit-parent-evening-choices-post-restv1ouderavondid)
+  - [Caregiver-only](Caregiver-only.md) (caregiver accounts only)
+    - [Caregivers: `GET /rest/v1/verzorgers`](Caregiver-only.md#caregivers-get-restv1verzorgers)
+    - [Get parent evening: `GET /rest/v1/ouderavond/[id]`](Caregiver-only.md#get-parent-evening-get-restv1ouderavondid)
+    - [Submit parent evening choices: `POST /rest/v1/ouderavond/[id]`](Caregiver-only.md#submit-parent-evening-choices-post-restv1ouderavondid)
   - [Self-planning](Self-planning.md)
     - [Make appointment `POST /rest/v1/zelfplannen/afspraken`](Self-planning.md#make-appointment-post-restv1zelfplannenafspraken)
     - [Get appointments `GET /rest/v1/zelfplannen/afspraken?vanafDatumtijd=[ISO-8601-time]&totEnMetDatumtijd=[ISO-8601-time2]`](Self-planning.md#get-appointments-get-restv1zelfplannenafsprakenvanafdatumtijdiso-8601-timetotenmetdatumtijdiso-8601-time2)
@@ -250,73 +253,6 @@ curl "$school_url/rest/v1/leerlingen" -H "Authorization: Bearer $token" -H "Acce
 ```bash
 token='<REDACTED>' id=1234
 curl "$school_url/rest/v1/leerlingen/$id" -H "Authorization: Bearer $token" -H "Accept: application/json"
-```
-
-</details>
-
-### Caregivers (only works on caregiver accounts) `GET /rest/v1/verzorgers`
-<details><summary>Click to open</summary>
-
-#### Parameters
-
-| Name          | Type     | Value                    |
-|---------------|----------|--------------------------|
-| Authorization | Header   | Bearer [access_token]    |
-
-#### Returns
-```json
-{
-  "items": [
-    {
-      "$type": "verzorger.RVerzorger",
-      "links": [
-        {
-          "id": 1234567890123,
-          "rel": "self",
-          "type": "verzorger.RVerzorger",
-          "href": "https://api.somtoday.nl/rest/v1/verzorgers/1234567890123"
-        }
-      ],
-      "permissions": [
-        {
-          "full": "verzorger.RVerzorger:READ:INSTANCE(1234567890123)",
-          "type": "verzorger.RVerzorger",
-          "operations": [
-            "READ"
-          ],
-          "instances": [
-            "INSTANCE(1234567890123)"
-          ]
-        }
-      ],
-      "additionalObjects": {},
-      "voorletters": "J.",
-      "achternaam": "Modaal",
-      "mobielNummer": "06-12345678",
-      "email": "yourcaregiver@gmail.com",
-      "adres": {
-        "$type": "adres.RAdres",
-        "links": [
-          {
-            "id": 1234567890123,
-            "rel": "koppeling",
-            "type": "adres.RAdres"
-          }
-        ],
-        "permissions": [],
-        "additionalObjects": {},
-        "straat": "Voorbeeldstraat",
-        "huisnummer": "99",
-        "plaatsnaam": "LUILEKKERLAND",
-        "postcode": "1234AB",
-        "telefoonnummer": "020-1234567",
-        "isBuitenlandsAdres": false,
-        "land": "Nederland"
-      },
-      "geslacht": "MAN"
-    }
-  ]
-}
 ```
 
 </details>
@@ -1592,6 +1528,118 @@ Fetches maatregelen
 
 </details>
 
+### Consents: `GET /rest/v1/toestemming`
+
+<details><summary>Click to open</summary>
+
+Fetches the consent settings associated with the current student account.
+
+#### Parameters
+
+| Name          | Type   | Value                 |
+|---------------|--------|-----------------------|
+| Authorization | Header | Bearer [access_token] |
+
+#### Returns
+
+The response contains the student and an array of consent entries.
+
+```json
+{
+  "items": [
+    {
+      "$type": "leerling.RLeerlingToestemmingen",
+      "leerling": {
+        "links": [
+          {
+            "id": 123456789,
+            "rel": "self",
+            "type": "leerling.RLeerling",
+            "href": "https://api.somtoday.nl/rest/v1/leerlingen/123456789"
+          }
+        ],
+        "UUID": "00000000-0000-0000-0000-000000000000"
+      },
+      "toestemmingen": [
+        {
+          "$type": "leerling.RToestemming",
+          "UUID": "00000000-0000-0000-0000-000000000000",
+          "naam": "Example consent",
+          "toelichting": "Description of the consent",
+          "waarde": false,
+          "bewerkbaar": true,
+          "intrekbaarDoorLeerling": false,
+          "positie": 2
+        }
+      ],
+      "portaalToestemmingen": []
+    }
+  ]
+}
+```
+
+#### Consent fields
+
+| Field | Description |
+|---|---|
+| `UUID` | Unique identifier of the consent. Used when updating it. |
+| `naam` | Name of the consent. |
+| `toelichting` | Explanation of what the consent is used for. |
+| `waarde` | Whether consent is currently given (`true` or `false`). |
+| `bewerkbaar` | Whether the consent can be changed. |
+| `intrekbaarDoorLeerling` | Whether the student can withdraw the consent. |
+| `positie` | Position of the consent in the list. |
+
+</details>
+
+### Mark consents as read: `POST /rest/v1/toestemming/markeer-gelezen`
+
+<details><summary>Click to open</summary>
+
+Marks the consent information as read.
+
+#### Parameters
+
+| Name          | Type   | Value                 |
+|---------------|--------|-----------------------|
+| Authorization | Header | Bearer [access_token] |
+
+#### Returns
+
+Returns `204 No Content` when successful.
+
+</details>
+
+### Update a consent: `PUT /rest/v1/toestemming/[student-id]/[consent-uuid]`
+
+<details><summary>Click to open</summary>
+
+Updates the value of a specific consent for a student.
+
+#### Parameters
+
+| Name          | Type   | Value                    |
+|---------------|--------|--------------------------|
+| student-id    | URL    | Student ID               |
+| consent-uuid  | URL    | UUID of the consent      |
+| Authorization | Header | Bearer [access_token]    |
+
+#### Request body
+
+The request body is a boolean value:
+
+- `true` = give consent
+- `false` = withdraw consent
+
+```json
+true
+```
+
+#### Returns
+
+Returns `204 No Content` when successful.
+
+</details>
 
 ### Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens` 
 <details><summary>Click to open</summary>

@@ -194,7 +194,7 @@ Fetches the current submissions (if any) for a homework-from-days assignment, pl
 
 </details>
 
-### Step 1 — register the file `POST /rest/v1/gcs/upload`
+### Step 1: register the file `POST /rest/v1/gcs/upload`
 <details><summary>Click to open</summary>
 
 Tells Somtoday you're about to upload a file, and gets back a `bestandId` plus a short-lived, pre-signed Google Cloud Storage URL to upload the actual bytes to.
@@ -227,10 +227,10 @@ Tells Somtoday you're about to upload a file, and gets back a `bestandId` plus a
 
 </details>
 
-### Step 2 — upload the file `PUT [the url from step 1]`
+### Step 2: upload the file `PUT [the url from step 1]`
 <details><summary>Click to open</summary>
 
-A plain, pre-authenticated PUT straight to Google Cloud Storage — not a Somtoday endpoint, so no `Authorization` header or Somtoday-shaped body. The URL already carries everything GCS needs.
+A plain, pre-authenticated PUT straight to Google Cloud Storage, not a Somtoday endpoint, so no `Authorization` header or Somtoday-shaped body. The URL already carries everything GCS needs.
 
 #### Parameters
 
@@ -250,7 +250,7 @@ The raw file bytes.
 
 </details>
 
-### Step 3 — finalize the submission `POST /rest/v1/studiewijzeritemdagtoekenningen/[id]/inleveren`
+### Step 3: finalize the submission `POST /rest/v1/studiewijzeritemdagtoekenningen/[id]/inleveren`
 <details><summary>Click to open</summary>
 
 Tells Somtoday the file(s) uploaded in step 2 are the submission for this assignment. `[id]` is the same `studiewijzeritemdagtoekenningen` id used for `inleverdetails` above.
@@ -270,7 +270,7 @@ Tells Somtoday the file(s) uploaded in step 2 are the submission for this assign
 }
 ```
 
-`bestandIds` takes the `bestandId`(s) from step 1 — multiple files can be submitted at once by uploading each one through steps 1–2 first and listing every `bestandId` here. `urls` appears to be an alternate way to submit externally-hosted links instead of uploaded files (unconfirmed — not exercised in this capture).
+`bestandIds` takes the `bestandId`(s) from step 1, multiple files can be submitted at once by uploading each one through steps 1–2 first and listing every `bestandId` here.
 
 #### Returns
 
