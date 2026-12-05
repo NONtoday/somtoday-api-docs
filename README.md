@@ -30,7 +30,6 @@ In case you have any questions about the docs or want to chat with other, you ca
     - [Current student(s): `GET /rest/v1/leerlingen`](#current-students-get-restv1leerlingen)
     - [Student by ID: `GET /rest/v1/leerlingen/[id]`](#student-by-id-get-restv1leerlingenid)
     - [Caregivers (only works on caregiver accounts) `GET /rest/v1/verzorgers`](#caregivers-only-works-on-caregiver-accounts-get-restv1verzorgers)
-    - [Message recipients: `GET /rest/v1/medewerkers/ontvangers`](#message-recipients-get-restv1medewerkersontvangers)
     - [Schedule: `GET /rest/v1/afspraakitems/[student-id]/jaar/[year]/week/[week]`](#schedule-get-restv1afspraakitemsstudent-idjaaryearweekweek)
     - [Absence Reports: `GET /rest/v1/absentiemeldingen`](#absence-reports-get-restv1absentiemeldingen)
     - [Study Guides: `GET /rest/v1/studiewijzers`](#study-guides-get-restv1studiewijzers)
@@ -40,7 +39,6 @@ In case you have any questions about the docs or want to chat with other, you ca
     - [Vakkeuzes: `GET /rest/v1/vakkeuzes`](#vakkeuzes-get-restv1vakkeuzes)
     - [Waarnemingen: `GET /rest/v1/waarnemingen`](#waarnemingen-get-restv1waarnemingen)
     - [Maatregelen `GET /rest/v1/maatregeltoekenningen`](#maatregelen-get-restv1maatregeltoekenningen)
-    - [Messages: `GET /rest/v1/boodschappen/conversaties`](#messages-get-restv1boodschappenconversaties)
     - [Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens`](#schoolgegevens-get-restv1idschoolgegevens)
     - [Vakanties: `GET /rest/v1/vakanties/leerling/[id]`](#vakanties-get-restv1vakantiesleerlingid)
     - [ICalendar: `GET /rest/v1/icalendar`](#icalendar-get-restv1icalendar)
@@ -56,6 +54,10 @@ In case you have any questions about the docs or want to chat with other, you ca
     - [3. Homework from weeks: `GET /rest/v1/studiewijzeritemweektoekenningen`](Homework.md#3-homework-from-weeks-get-restv1studiewijzeritemweektoekenningen)<br><br>
     - [1. Homework Made `PUT /rest/v1/swigemaakt/[id]`](Homework.md#1-homework-made-put-restv1swigemaaktid)
     - [2. Homework Made `PUT /rest/v1/swigemaakt/cou`](Homework.md#2-homework-made-put-restv1swigemaaktcou)
+  - [Messages](Messages.md)
+    - [Message recipients: `GET /rest/v1/medewerkers/ontvangers`](Messages.md#message-recipients-get-restv1medewerkersontvangers)
+    - [Messages (conversations): `GET /rest/v1/boodschappen/conversaties`](Messages.md#messages-conversations-get-restv1boodschappenconversaties)
+    - [Reply to a message: `POST /rest/v1/verstuurdbericht/reactie?alsConversatieBoodschap=true`](Messages.md#reply-to-a-message-post-restv1verstuurdberichtreactiealsconversatieboodschaptrue)
   - [Self-planning](Self-planning.md)
     - [Make appointment `POST /rest/v1/zelfplannen/afspraken`](Self-planning.md#make-appointment-post-restv1zelfplannenafspraken)
     - [Get appointments `GET /rest/v1/zelfplannen/afspraken?vanafDatumtijd=[ISO-8601-time]&totEnMetDatumtijd=[ISO-8601-time2]`](Self-planning.md#get-appointments-get-restv1zelfplannenafsprakenvanafdatumtijdiso-8601-timetotenmetdatumtijdiso-8601-time2)
@@ -98,7 +100,7 @@ When there is a value that is unique to you (like username, password, or token),
 
 I don't recommend using curl in your programming language, except for PHP but even there it's a pain. There are much better libraries.
 
-<details><summary>A list of libraries for your language </summary>  
+<details><summary>A list of libraries for your language </summary>
 
 JavaScript: [window.fetch](https://developers.google.com/web/updates/2015/03/introduction-to-fetch)<br>
 NodeJS: [node-fetch](https://github.com/bitinn/node-fetch), [HTTP from stdlib](https://nodejs.org/api/http.html), [Request](https://github.com/request/request), [Axios](https://github.com/axios/axios)<br>
@@ -303,69 +305,6 @@ curl "$school_url/rest/v1/leerlingen/$id" -H "Authorization: Bearer $token" -H "
       },
       "geslacht": "MAN"
     }
-  ]
-}
-```
-
-</details>
-
-### Message recipients: `GET /rest/v1/medewerkers/ontvangers`
-<details><summary>Click to open</summary>
-
-#### Parameters
-
-| Name          | Type     | Value                    |
-|---------------|----------|--------------------------|
-| Authorization | Header   | Bearer [access_token]    |
-| additional    | Parameter| vakkenDocentVoorLeerling |
-
-#### Returns
-
-```json
-{
-  "items": [
-    {
-      "$type": "medewerker.RMedewerker",
-      "links": [
-        {
-          "id": 1234,
-          "rel": "self",
-          "type": "medewerker.RMedewerker",
-          "href": "https://api.somtoday.nl/rest/v1/medewerkers/1234"
-        }
-      ],
-      "additionalObjects": {
-        "vakkenDocentVoorLeerling": {
-          "$type": "LinkableWrapper",
-          "items": [
-            {
-              "$type": "onderwijsinrichting.RVak",
-              "links": [
-                {
-                  "id": 1234,
-                  "rel": "self",
-                  "type": "onderwijsinrichting.RVak",
-                  "href": "https://api.somtoday.nl/rest/v1/vakken/1234"
-                }
-              ],
-              "afkorting": "dutl",
-              "naam": "Duitse taal en literatuur",
-              "UUID": "00000000-0000-0000-0000-000000000000"
-            },
-            ...
-          ]
-        }
-      },
-      "UUID": "00000000-0000-0000-0000-000000000000",
-      "nummer": 308382,
-      "afkorting": "vrim",
-      "achternaam": "REDACTED",
-      "geslacht": "VROUW",
-      "voorvoegsel": "de",
-      "voorletters": "M.",
-      "roepnaam": "REDACTED"
-    },
-    ...
   ]
 }
 ```
@@ -1224,7 +1163,7 @@ Fetches all the waarnemingen currently tied to your account, filter them by date
 | waarnemingSoort (optional) | Parameter | Afwezig/aanwezig      |
 | isGeoorloofd (optional)    | Parameter | true/false            |
 
-You can, if you want, provide dates to filter the results. If you don't provide any dates, it will return all the results. 
+You can, if you want, provide dates to filter the results. If you don't provide any dates, it will return all the results.
 You can either provide a date range or a single date. If you provide a single date, it will return all the results from that date. If you provide a date range, it will return all the results inbetween those dates.
 
 | Date types      | Type      | Value       |
@@ -1644,141 +1583,7 @@ Fetches maatregelen
 </details>
 
 
-### Messages: `GET /rest/v1/boodschappen/conversaties`
-<details><summary>Click to open</summary>
-Fetches your SomToday messages/berichten.
-
-#### Parameters
-
-| Name          | Type      | Value                  |
-|---------------|-----------|------------------------|
-| Authorization | Header    | Bearer [access_token]  |
-| additional    | Parameter | verzondenDoorGebruiker |
-| additional    | Parameter | verzenderCorrespondent |
-| additional    | Parameter | aantalExtraOntvangers  |
-| additional    | Parameter | actiefVoorGebruiker    |
-| alle          | Parameter | true/false             |
-
-#### Returns
-```json
-{
-    "items":[
-        {
-            "$type":"berichten.RBoodschapConversatie",
-            "boodschappen":[
-                {
-                    "links":[
-                        {
-                            "id":1234567890,
-                            "rel":"koppeling",
-                            "type":"berichten.RBoodschap"
-                        }
-                    ],
-            "permissions":[],
-            "additionalObjects":{
-                "aantalExtraOntvangers":0,
-                "verzondenDoorGebruiker":false,
-                "ontvangerCorrespondenten":{
-                    "$type":"NonLinkableWrapper",
-                    "items":[
-                        {
-                            "$type":"berichten.RBoodschapCorrespondent",
-                            "naam":"REDACTED",
-                            "vakken":[]
-                        },
-                            {
-                                "$type":"berichten.RBoodschapCorrespondent",
-                                "naam":"REDACTED",
-                                "vakken":[]
-                                }
-                    ]             
-                },
-                    "verzenderCorrespondent":{
-                        "$type":"berichten.RBoodschapCorrespondent",
-                        "naam":"REDACTED",
-                        "sorteerNaam":"REDACTED",
-                        "initialen":"REDACTED",
-                        "vakken":[
-                            {
-                                "links":[
-                                    {
-                                        "id":1234567890,
-                                        "rel":"self",
-                                        "type":"onderwijsinrichting.RVak",
-                                        "href":"https://api.somtoday.nl/rest/v1/vakken/1234567890"
-                                        }
-                                    ],
-                                    "permissions":[
-                                        {
-                                            "full":"onderwijsinrichting.RVak:READ,UPDATE,DELETE:INSTANCE(1234567890)",
-                                            "type":"onderwijsinrichting.RVak",
-                                            "operations":["READ","UPDATE","DELETE"],
-                                            "instances":["INSTANCE(1234567890)"]
-                                        }
-                                    ],
-                                    "additionalObjects":{},
-                                    "afkorting":"schk",
-                                    "naam":"scheikunde",
-                                    "UUID":"UUID"
-                            }
-                        ]
-                    },
-                    "actiefVoorGebruiker":true,
-                    "isOuderavondUitnodiging":false
-            },
-            "startPublicatie":"tijd",
-            "verzendDatum":"tijd",
-            "wijzigingsDatum":"tijd",
-            "draft":false,
-            "onderwerp":"REDACTED",
-            "inhoud":"REDACTED",
-            "prioriteit":"NORMAAL",
-            "notificatieType":"Bericht",
-            "bijlages":[
-                {
-                    "links":[
-                        {
-                            "id":1234567890,
-                            "rel":"koppeling",
-                            "type":"berichten.RBoodschapBijlage"
-                        }
-                    ],
-                    "permissions":[],
-                    "additionalObjects":{},
-                    "assemblyResults":[
-                        {
-                            "links":[
-                                {
-                                    "id":1234567890,
-                                    "rel":"koppeling",
-                                    "type":"cloudfiles.bestanden.RAssemblyResult"
-                                }
-                            ],
-                            "permissions":[],
-                            "additionalObjects":{},
-                            "assemblyFileType":"MISC",
-                            "fileExtension":"xlsx",
-                            "mimeType":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                            "fileSize":11039,
-                            "fileType":"office",
-                            "fileUrl":"REDACTED.xlsx",
-                            "sslUrl":"REDACTED.xlsx",
-                            "fileName":"REDACTED.xlsx"
-                        }
-                    ],
-                    "sortering":0
-                }
-            ]
-                }
-            ]
-        },
-        ...
-    ]
-}
-```
-</details>
-
-### Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens` 
+### Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens`
 <details><summary>Click to open</summary>
 
 Fetches info about the school, including your mentor.
@@ -1898,7 +1703,7 @@ Fetches info about the school, including your mentor.
 
 Fetches all studiemateriaal. (I.E. Annual supplements, online textbooks, etc.)
 
-First, make a request to `GET /rest/v1/vakken/studiemateriaal/[id]`. And then to `/rest/v1/vakken/studiemateriaal/[id]/vak/[uuid]` with the UUID of subject which studiemateriaal you want to fetch. 
+First, make a request to `GET /rest/v1/vakken/studiemateriaal/[id]`. And then to `/rest/v1/vakken/studiemateriaal/[id]/vak/[uuid]` with the UUID of subject which studiemateriaal you want to fetch.
 
 #### Parameters
 
@@ -2257,8 +2062,9 @@ NONE
 </details>
 
 ### Undocumented:
-
-- Sending/reacting to messages
+- Sending messages
+- Schoolcommunicatie API's
+- Assignment processing
 - `GET /rest/v1/leerlingadresseringen`
 - `GET /rest/v1/onderwijsopafstandperiodes/`
 - `GET /rest/v1/edurouteportaluserproduct/[id]`
