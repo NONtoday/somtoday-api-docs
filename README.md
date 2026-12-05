@@ -54,10 +54,20 @@ In case you have any questions about the docs or want to chat with other, you ca
     - [3. Homework from weeks: `GET /rest/v1/studiewijzeritemweektoekenningen`](Homework.md#3-homework-from-weeks-get-restv1studiewijzeritemweektoekenningen)<br><br>
     - [1. Homework Made `PUT /rest/v1/swigemaakt/[id]`](Homework.md#1-homework-made-put-restv1swigemaaktid)
     - [2. Homework Made `PUT /rest/v1/swigemaakt/cou`](Homework.md#2-homework-made-put-restv1swigemaaktcou)
+  - [Assignments](Assignments.md)
+    - [Get submission details: `GET /rest/v1/studiewijzeritemdagtoekenningen/inleverdetails/[id]`](Assignments.md#get-submission-details-get-restv1studiewijzeritemdagtoekenningeninleverdetailsid)
+    - [Step 1 — register the file: `POST /rest/v1/gcs/upload`](Assignments.md#step-1--register-the-file-post-restv1gcsupload)
+    - [Step 2 — upload the file: `PUT [the url from step 1]`](Assignments.md#step-2--upload-the-file-put-the-url-from-step-1)
+    - [Step 3 — finalize the submission: `POST /rest/v1/studiewijzeritemdagtoekenningen/[id]/inleveren`](Assignments.md#step-3--finalize-the-submission-post-restv1studiewijzeritemdagtoekenningenidinleveren)
+    - [List assignments with a submission period: `GET /rest/v1/studiewijzeritemdagtoekenningen`](Assignments.md#list-assignments-with-a-submission-period-get-restv1studiewijzeritemdagtoekenningen)
+    - [Withdraw a submission: `DELETE /rest/v1/studiewijzeritemdagtoekenningen/inlevering/[inleveringId]`](Assignments.md#withdraw-a-submission-delete-restv1studiewijzeritemdagtoekenningeninleveringinleveringid)
   - [Messages](Messages.md)
     - [Message recipients: `GET /rest/v1/medewerkers/ontvangers`](Messages.md#message-recipients-get-restv1medewerkersontvangers)
     - [Messages (conversations): `GET /rest/v1/boodschappen/conversaties`](Messages.md#messages-conversations-get-restv1boodschappenconversaties)
     - [Reply to a message: `POST /rest/v1/verstuurdbericht/reactie?alsConversatieBoodschap=true`](Messages.md#reply-to-a-message-post-restv1verstuurdberichtreactiealsconversatieboodschaptrue)
+  - [Ouderavond](Ouderavond.md) (caregiver accounts only)
+    - [Get parent evening: `GET /rest/v1/ouderavond/[id]`](Ouderavond.md#get-parent-evening-get-restv1ouderavondid)
+    - [Submit parent evening choices: `POST /rest/v1/ouderavond/[id]`](Ouderavond.md#submit-parent-evening-choices-post-restv1ouderavondid)
   - [Self-planning](Self-planning.md)
     - [Make appointment `POST /rest/v1/zelfplannen/afspraken`](Self-planning.md#make-appointment-post-restv1zelfplannenafspraken)
     - [Get appointments `GET /rest/v1/zelfplannen/afspraken?vanafDatumtijd=[ISO-8601-time]&totEnMetDatumtijd=[ISO-8601-time2]`](Self-planning.md#get-appointments-get-restv1zelfplannenafsprakenvanafdatumtijdiso-8601-timetotenmetdatumtijdiso-8601-time2)
@@ -100,7 +110,7 @@ When there is a value that is unique to you (like username, password, or token),
 
 I don't recommend using curl in your programming language, except for PHP but even there it's a pain. There are much better libraries.
 
-<details><summary>A list of libraries for your language </summary>
+<details><summary>A list of libraries for your language </summary>  
 
 JavaScript: [window.fetch](https://developers.google.com/web/updates/2015/03/introduction-to-fetch)<br>
 NodeJS: [node-fetch](https://github.com/bitinn/node-fetch), [HTTP from stdlib](https://nodejs.org/api/http.html), [Request](https://github.com/request/request), [Axios](https://github.com/axios/axios)<br>
@@ -1163,7 +1173,7 @@ Fetches all the waarnemingen currently tied to your account, filter them by date
 | waarnemingSoort (optional) | Parameter | Afwezig/aanwezig      |
 | isGeoorloofd (optional)    | Parameter | true/false            |
 
-You can, if you want, provide dates to filter the results. If you don't provide any dates, it will return all the results.
+You can, if you want, provide dates to filter the results. If you don't provide any dates, it will return all the results. 
 You can either provide a date range or a single date. If you provide a single date, it will return all the results from that date. If you provide a date range, it will return all the results inbetween those dates.
 
 | Date types      | Type      | Value       |
@@ -1583,7 +1593,7 @@ Fetches maatregelen
 </details>
 
 
-### Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens`
+### Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens` 
 <details><summary>Click to open</summary>
 
 Fetches info about the school, including your mentor.
@@ -1703,7 +1713,7 @@ Fetches info about the school, including your mentor.
 
 Fetches all studiemateriaal. (I.E. Annual supplements, online textbooks, etc.)
 
-First, make a request to `GET /rest/v1/vakken/studiemateriaal/[id]`. And then to `/rest/v1/vakken/studiemateriaal/[id]/vak/[uuid]` with the UUID of subject which studiemateriaal you want to fetch.
+First, make a request to `GET /rest/v1/vakken/studiemateriaal/[id]`. And then to `/rest/v1/vakken/studiemateriaal/[id]/vak/[uuid]` with the UUID of subject which studiemateriaal you want to fetch. 
 
 #### Parameters
 
@@ -2062,9 +2072,9 @@ NONE
 </details>
 
 ### Undocumented:
-- Sending messages
+- Sending a new message
 - Schoolcommunicatie API's
-- Assignment processing
+- Gesprekken API's (not in prod yet)
 - `GET /rest/v1/leerlingadresseringen`
 - `GET /rest/v1/onderwijsopafstandperiodes/`
 - `GET /rest/v1/edurouteportaluserproduct/[id]`
