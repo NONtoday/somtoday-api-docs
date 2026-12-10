@@ -66,6 +66,7 @@ In case you have any questions about the docs or want to chat with other, you ca
   - [Messages](Messages.md)
     - [Message recipients: `GET /rest/v1/medewerkers/ontvangers`](Messages.md#message-recipients-get-restv1medewerkersontvangers)
     - [Messages (conversations): `GET /rest/v1/boodschappen/conversaties`](Messages.md#messages-conversations-get-restv1boodschappenconversaties)
+	- [Send a new message: `POST /rest/v1/verstuurdbericht/nieuw?alsConversatieBoodschap=true`](Messages.md#send-a-new-message-start-conversation-post-restv1verstuurdberichtnieuwalsconversatieboodschaptrue)
     - [Reply to a message: `POST /rest/v1/verstuurdbericht/reactie?alsConversatieBoodschap=true`](Messages.md#reply-to-a-message-post-restv1verstuurdberichtreactiealsconversatieboodschaptrue)
   - [Caregiver-only](Caregiver-only.md) (caregiver accounts only)
     - [Caregivers: `GET /rest/v1/verzorgers`](Caregiver-only.md#caregivers-get-restv1verzorgers)
@@ -2120,7 +2121,6 @@ NONE
 </details>
 
 ### Undocumented:
-- Sending a new message
 - Schoolcommunicatie API's
 - Gesprekken API's (not in prod yet)
 - `GET /rest/v1/leerlingadresseringen`

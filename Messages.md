@@ -199,6 +199,131 @@ Fetches your SomToday messages/berichten.
 ```
 </details>
 
+### Send a new message (start conversation) `POST /rest/v1/verstuurdbericht/nieuw?alsConversatieBoodschap=true`
+<details><summary>Click to open</summary>
+
+Starts a new conversation with a staff member. `alsConversatieBoodschap=true` creates it as a conversation message rather than a one-off notification. The recipient id (`ontvangers[].links[0].id`) comes from `GET /rest/v1/medewerkers/ontvangers`.
+
+#### Parameters
+
+| Name                     | Type      | Value                 |
+|--------------------------|-----------|-----------------------|
+| Authorization            | Header    | Bearer [access_token] |
+| alsConversatieBoodschap  | Parameter | true/false            |
+
+#### Body
+```json
+{
+  "onderwerp": "REDACTED",
+  "inhoud": "REDACTED",
+  "ontvangers": [
+    {
+      "links": [
+        {
+          "id": 1234567890123,
+          "rel": "self",
+          "type": "medewerker.RMedewerkerPrimer"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### Returns
+```json
+{
+  "links": [
+    {
+      "id": 1234567890123,
+      "rel": "koppeling",
+      "type": "berichten.RBoodschap"
+    }
+  ],
+  "permissions": [],
+  "additionalObjects": {
+    "aantalExtraOntvangers": 0,
+    "verzondenDoorGebruiker": true,
+    "ontvangerCorrespondenten": {
+      "$type": "wrappers.NonLinkableWrapper",
+      "items": [
+        {
+          "$type": "berichten.RBoodschapCorrespondent",
+          "naam": "Mevr. M. de REDACTED",
+          "sorteerNaam": "REDACTED",
+          "initialen": "MV",
+          "vakken": [
+            {
+              "links": [
+                {
+                  "id": 1234567890123,
+                  "rel": "self",
+                  "type": "onderwijsinrichting.RVak",
+                  "href": "https://api.somtoday.nl/rest/v1/vakken/1234567890123"
+                }
+              ],
+              "permissions": [
+                {
+                  "full": "onderwijsinrichting.RVak:READ,UPDATE,DELETE:INSTANCE(1234567890123)",
+                  "type": "onderwijsinrichting.RVak",
+                  "operations": ["READ", "UPDATE", "DELETE"],
+                  "instances": ["INSTANCE(1234567890123)"]
+                }
+              ],
+              "additionalObjects": {},
+              "afkorting": "ml",
+              "naam": "mentorles",
+              "UUID": "00000000-0000-0000-0000-000000000000"
+            },
+            {
+              "links": [
+                {
+                  "id": 1234567890124,
+                  "rel": "self",
+                  "type": "onderwijsinrichting.RVak",
+                  "href": "https://api.somtoday.nl/rest/v1/vakken/1234567890124"
+                }
+              ],
+              "permissions": [
+                {
+                  "full": "onderwijsinrichting.RVak:READ,UPDATE,DELETE:INSTANCE(1234567890124)",
+                  "type": "onderwijsinrichting.RVak",
+                  "operations": ["READ", "UPDATE", "DELETE"],
+                  "instances": ["INSTANCE(1234567890124)"]
+                }
+              ],
+              "additionalObjects": {},
+              "afkorting": "dutl",
+              "naam": "Duitse taal en literatuur",
+              "UUID": "00000000-0000-0000-0000-000000000000"
+            }
+          ]
+        }
+      ]
+    },
+    "verzenderCorrespondent": {
+      "$type": "berichten.RBoodschapCorrespondent",
+      "naam": "Lenn Steenbergen",
+      "sorteerNaam": "SteenbergenLenn",
+      "initialen": "LS",
+      "vakken": []
+    },
+    "actiefVoorGebruiker": null,
+    "isOuderavondUitnodiging": false
+  },
+  "startPublicatie": "2026-12-10T12:29:40.397920941+01:00",
+  "verzendDatum": "2026-12-10T12:29:40.397+01:00",
+  "draft": false,
+  "onderwerp": "REDACTED",
+  "inhoud": "REDACTED",
+  "prioriteit": "NORMAAL",
+  "notificatieType": "Bericht",
+  "bijlages": []
+}
+```
+
+</details>
+
 ### Reply to a message `POST /rest/v1/verstuurdbericht/reactie?alsConversatieBoodschap=true`
 <details><summary>Click to open</summary>
 
@@ -214,7 +339,7 @@ Sends a reply within an existing conversation. `alsConversatieBoodschap=true` ke
 #### Body
 ```json
 {
-  "inhoud": "Beste mevrouw REDACTED,\n\nIk heb bericht van meneer REDACTED terug! Hij schrijft dat hij akkoord is met de wisseling en dat ik naar uw mentorgroep overgezet word. Ze gaan het nog in Somtoday aanpassen, maar dat kan nog even duren. In ieder geval betekent dat dat ik vanaf nu bij u de mentorlessen volg en dat u mijn nieuwe mentor wordt.\n\nBedankt voor uw advies en voor uw vriendelijke reactie, ik vind het fijn dat ik bij u welkom ben!\n\nGroetjes van Lenn Steenbergen (H5C)",
+  "inhoud": "REDACTED",
   "reactieOp": {
     "links": [
       {
@@ -298,3 +423,4 @@ Sends a reply within an existing conversation. `alsConversatieBoodschap=true` ke
 ```
 
 </details>
+
