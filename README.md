@@ -44,6 +44,7 @@ In case you have any questions about the docs or want to chat with other, you ca
     - [Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens`](#schoolgegevens-get-restv1idschoolgegevens)
     - [Vakanties: `GET /rest/v1/vakanties/leerling/[id]`](#vakanties-get-restv1vakantiesleerlingid)
     - [Mededelingen: `GET /rest/v1/mededelingen`](#mededelingen-get-restv1mededelingen)
+    - [Productboard URL: `GET /rest/v1/productboard/url`](#productboard-url-get-restv1productboardurl)
     - [ICalendar: `GET /rest/v1/icalendar`](#icalendar-get-restv1icalendar)
     - [ICalendar: `DELETE /rest/v1/icalendar`](#icalendar-delete-restv1icalendar)
   - [Grades](Grades.md)
@@ -1802,6 +1803,44 @@ This is based on the code of version 2.29.
 | `notificatieType` | `Notificatie` (default), `Schermvullend` (shown the same as `Notificatie`) or `ItemMarkering`. |
 | `xpath` | Only used with `ItemMarkering`: the page element the notice is attached to. |
  
+</details>
+
+### Productboard URL: `GET /rest/v1/productboard/url`
+
+<details><summary>Click to open</summary>
+
+Fetches an URL for the Somtoday Leerling & Ouder productboard with valid authentication.
+#### Parameters
+
+| Name          | Type   | Value                 |
+|---------------|--------|-----------------------|
+| Authorization | Header | Bearer [access_token] |
+
+#### Returns
+
+The response contains the url in plain text.
+
+The JWT will decode to something like this:
+```json
+{
+  "typ": "JWT",
+  "alg": "HS256"
+}
+{
+  "name": "Lenn Steenbergen",
+  "id": [studentid],
+  "iat": 1798200023,
+  "email": "lennsteenbergen@leerling.school.nl",
+  "company_name": "Veluwse Onderwijsgroep"
+}
+```
+
+URL:
+
+```
+https://portal.productboard.com/c2y1vt5vepj1e4efox5etxby?token=[jwt]
+```
+
 </details>
 
 ### ICalendar: `GET /rest/v1/icalendar`
