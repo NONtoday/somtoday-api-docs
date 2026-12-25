@@ -43,6 +43,7 @@ In case you have any questions about the docs or want to chat with other, you ca
     - [Update a consent: `PUT /rest/v1/toestemming/[student-id]/[consent-uuid]`](#update-a-consent-put-restv1toestemmingstudent-idconsent-uuid)
     - [Schoolgegevens: `GET /rest/v1/leerlingen/[id]/schoolgegevens`](#schoolgegevens-get-restv1idschoolgegevens)
     - [Vakanties: `GET /rest/v1/vakanties/leerling/[id]`](#vakanties-get-restv1vakantiesleerlingid)
+    - [Mededelingen: `GET /rest/v1/mededelingen`](#mededelingen-get-restv1mededelingen)
     - [ICalendar: `GET /rest/v1/icalendar`](#icalendar-get-restv1icalendar)
     - [ICalendar: `DELETE /rest/v1/icalendar`](#icalendar-delete-restv1icalendar)
   - [Grades](Grades.md)
@@ -1757,326 +1758,50 @@ Fetches info about the school, including your mentor.
 
 </details>
 
-### Studiemateriaal: `GET /rest/v1/vakken/studiemateriaal/[id]` & `GET rest/v1/vakken/studiemateriaal/[id]/vak/[uuid]` & `/rest/v1/studiemateriaal/algemeen/[id]`
+### Mededelingen: `GET /rest/v1/mededelingen`
 <details><summary>Click to open</summary>
-
-Fetches all studiemateriaal. (I.E. Annual supplements, online textbooks, etc.)
-
-First, make a request to `GET /rest/v1/vakken/studiemateriaal/[id]`. And then to `/rest/v1/vakken/studiemateriaal/[id]/vak/[uuid]` with the UUID of subject which studiemateriaal you want to fetch. 
-
+ 
+Fetches the national notices (landelijke mededelingen), for example planned maintenance.
+ 
 #### Parameters
-
-| Name          | Type   | Value                 |
-|---------------|--------|-----------------------|
-| id            | URL    | [user id]             |
-| Authorization | Header | Bearer [access_token] |
-
+ 
+| Name          | Type   | Value                                                      |
+|---------------|--------|------------------------------------------------------------|
+| Authorization | Header | Bearer [access_token]                                      |
+ 
 #### Returns
-
-`GET /rest/v1/vakken/studiemateriaal/[id]` returns:
-
+ 
 ```json
 {
     "items": [
         {
-            "$type": "onderwijsinrichting.RVak",
-            "links": [
-                {
-                    "id": 123456789,
-                    "rel": "self",
-                    "type": "onderwijsinrichting.RVak",
-                    "href": "https://api.somtoday.nl/rest/v1/vakken/123456789"
-                }
-            ],
-            "permissions": [
-                {
-                    "full": "onderwijsinrichting.RVak:READ:INSTANCE(123456789)",
-                    "type": "onderwijsinrichting.RVak",
-                    "operations": [
-                        "READ"
-                    ],
-                    "instances": [
-                        "INSTANCE(123456789)"
-                    ]
-                }
-            ],
-            "additionalObjects": {},
-            "afkorting": "ne",
-            "naam": "Nederlandse taal",
-            "UUID": "REDACTED"
-        },
-        ...
+            "$type": "berichten.RLandelijkeMededeling",
+            "id": 123456789,
+            "onderwerp": "🛠 Somtoday onderhoud",
+            "inhoud": "<div>Op maandag 28 december vindt er groot onderhoud plaats. Hierdoor zal Somtoday tussen 8.00 en 17.00 uur niet bereikbaar zijn.</div>",
+            "startPublicatie": "2026-12-25T08:00:00+01:00",
+            "eindPublicatie": "2026-12-28T08:00:00+01:00",
+            "notificatieNiveau": "INFO",
+            "notificatieType": "Notificatie"
+        }
     ]
 }
 ```
-`GET /rest/v1/vakken/studiemateriaal/[id]/vak/[uuid]` returns:
-
-```json
-{
-    "$type": "studiewijzer.RStudieMateriaal",
-    "studiewijzer": {
-        "links": [
-            {
-                "id": 123456789,
-                "rel": "self",
-                "type": "studiewijzer.RStudiewijzer",
-                "href": "https://api.somtoday.nl/rest/v1/studiewijzers/123456789"
-            }
-        ],
-        "permissions": [
-            {
-                "full": "studiewijzer.RStudiewijzer:READ:INSTANCE(123456789)",
-                "type": "studiewijzer.RStudiewijzer",
-                "operations": [
-                    "READ"
-                ],
-                "instances": [
-                    "INSTANCE(123456789)"
-                ]
-            }
-        ],
-        "additionalObjects": {},
-        "uuid": "Redacted",
-        "naam": "Nederland",
-        "vestiging": {
-            "links": [
-                {
-                    "id": 123456789,
-                    "rel": "self",
-                    "type": "instelling.RVestiging",
-                    "href": "https://api.somtoday.nl/rest/v1/vestigingen/123456789"
-                }
-            ],
-            "permissions": [
-                {
-                    "full": "instelling.RVestiging:READ:INSTANCE(123456789)",
-                    "type": "instelling.RVestiging",
-                    "operations": [
-                        "READ"
-                    ],
-                    "instances": [
-                        "INSTANCE(123456789)"
-                    ]
-                }
-            ],
-            "additionalObjects": {},
-            "naam": "REDACTED",
-            "uuid": "REDACTED"
-        },
-        "lesgroep": {
-            "links": [
-                {
-                    "id": 123456789,
-                    "rel": "self",
-                    "type": "lesgroep.RLesgroep",
-                    "href": "https://api.somtoday.nl/rest/v1/lesgroepen/123456789"
-                }
-            ],
-            "permissions": [
-                {
-                    "full": "lesgroep.RLesgroep:READ:INSTANCE(123456789)",
-                    "type": "lesgroep.RLesgroep",
-                    "operations": [
-                        "READ"
-                    ],
-                    "instances": [
-                        "INSTANCE(123456789)"
-                    ]
-                }
-            ],
-            "additionalObjects": {},
-            "UUID": "REDACTED",
-            "naam": "REDACTED",
-            "omschrijving": "REDACTED",
-            "schooljaar": {
-                "$type": "onderwijsinrichting.RSchooljaar",
-                "links": [
-                    {
-                        "id": 12345689,
-                        "rel": "self",
-                        "type": "onderwijsinrichting.RSchooljaar",
-                        "href": "https://api.somtoday.nl/rest/v1/schooljaren/12345689"
-                    }
-                ],
-                "permissions": [
-                    {
-                        "full": "onderwijsinrichting.RSchooljaar:READ:INSTANCE(12345689)",
-                        "type": "onderwijsinrichting.RSchooljaar",
-                        "operations": [
-                            "READ"
-                        ],
-                        "instances": [
-                            "INSTANCE(12345689)"
-                        ]
-                    }
-                ],
-                "additionalObjects": {},
-                "naam": "2023/2024",
-                "vanafDatum": "2023-08-01",
-                "totDatum": "2024-07-31",
-                "isHuidig": true
-            },
-            "vak": {
-                "links": [
-                    {
-                        "id": 12345689,
-                        "rel": "self",
-                        "type": "onderwijsinrichting.RVak",
-                        "href": "https://api.somtoday.nl/rest/v1/vakken/12345689"
-                    }
-                ],
-                "permissions": [
-                    {
-                        "full": "onderwijsinrichting.RVak:READ:INSTANCE(12345689)",
-                        "type": "onderwijsinrichting.RVak",
-                        "operations": [
-                            "READ"
-                        ],
-                        "instances": [
-                            "INSTANCE(12345689)"
-                        ]
-                    }
-                ],
-                "additionalObjects": {},
-                "afkorting": "ne",
-                "naam": "Nederlandse taal",
-                "UUID": "REDACTED"
-            },
-            "heeftStamgroep": false,
-            "examendossierOndersteund": false,
-            "vestiging": {
-                "links": [
-                    {
-                        "id": 12345689,
-                        "rel": "self",
-                        "type": "instelling.RVestiging",
-                        "href": "https://api.somtoday.nl/rest/v1/vestigingen/12345689"
-                    }
-                ],
-                "permissions": [
-                    {
-                        "full": "instelling.RVestiging:READ:INSTANCE(12345689)",
-                        "type": "instelling.RVestiging",
-                        "operations": [
-                            "READ"
-                        ],
-                        "instances": [
-                            "INSTANCE(12345689)"
-                        ]
-                    }
-                ],
-                "additionalObjects": {},
-                "naam": "REDACTED",
-                "uuid": "REDACTED"
-            }
-        }
-    },
-    ...
-}
-```
-`GET /rest/v1/studiemateriaal/algemeen/[id]` returns:
-
-```json
-{
-  "items": [
-    {
-      "$type": "leermiddel.REduRoutePortalUserProduct",
-      "links": [
-        {
-          "id": 123456789,
-          "rel": "self",
-          "type": "leermiddel.REduRoutePortalUserProduct",
-          "href": "https://api.somtoday.nl/rest/v1/edurouteportaluserproduct/123456789"
-        }
-      ],
-      "permissions": [
-        {
-          "full": "leermiddel.REduRoutePortalUserProduct:READ:INSTANCE(123456789)",
-          "type": "leermiddel.REduRoutePortalUserProduct",
-          "operations": ["READ"],
-          "instances": ["INSTANCE(123456789)"]
-        }
-      ],
-      "additionalObjects": {},
-      "leerling": {
-        "$type": "leerling.RLeerlingPrimer",
-        "links": [
-          {
-            "id": 9496745174,
-            "rel": "self",
-            "type": "leerling.RLeerlingPrimer",
-            "href": "https://api.somtoday.nl/rest/v1/leerlingen/9496745174"
-          }
-        ],
-        "permissions": [
-          {
-            "full": "leerling.RLeerlingPrimer:READ:INSTANCE(9496745174)",
-            "type": "leerling.RLeerlingPrimer",
-            "operations": ["READ"],
-            "instances": ["INSTANCE(9496745174)"]
-          }
-        ],
-        "additionalObjects": {},
-        "UUID": "f8cf6f6c-c213-4526-8ba1-6a306cf724a4",
-        "leerlingnummer": 123456,
-        "roepnaam": "{{first_name}}",
-        "achternaam": "{{last_name}}"
-      },
-      "product": {
-        "$type": "leermiddel.REduRoutePortalProduct",
-        "links": [
-          {
-            "id": 1234567890123,
-            "rel": "self",
-            "type": "leermiddel.REduRoutePortalProduct",
-            "href": "https://api.somtoday.nl/rest/v1/edurouteportalproduct/1234567890123"
-          }
-        ],
-        "permissions": [
-          {
-            "full": "leermiddel.REduRoutePortalProduct:READ:INSTANCE(1234567890123)",
-            "type": "leermiddel.REduRoutePortalProduct",
-            "operations": ["READ"],
-            "instances": ["INSTANCE(1234567890123)"]
-          }
-        ],
-        "additionalObjects": {},
-        "title": "Chemie Overal ed 5.0 vwo 5 FLEX  boek + online",
-        "url": "https://toegang.noordhoff.nl/1234567890123",
-        "UUID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-        "methodeInformatie": {
-          "$type": "leermiddel.RMethodeInformatie",
-          "links": [
-            {
-              "id": 1234567890123,
-              "rel": "self",
-              "type": "leermiddel.RMethodeInformatie",
-              "href": "https://api.somtoday.nl/rest/v1/methodeinformatie/1234567890123"
-            }
-          ],
-          "permissions": [
-            {
-              "full": "leermiddel.RMethodeInformatie:READ:INSTANCE(1234567890123)",
-              "type": "leermiddel.RMethodeInformatie",
-              "operations": ["READ"],
-              "instances": ["INSTANCE(1234567890123)"]
-            }
-          ],
-          "additionalObjects": {},
-          "UUID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-          "dashboardMethodeNaam": "Chemie overal",
-          "methode": "Chemie overal",
-          "uitgever": "Noordhoff"
-        }
-      },
-      "UUID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-    },
-    ...
-  ]
-}
-
-```
-
+ 
+#### Mededeling fields
+ 
+This is based on the code of version 2.29. 
+| Field | Description |
+|---|---|
+| `id` | Unique identifier. The app ignores items without it. |
+| `onderwerp` | Subject. Not shown by app version 2.29.0. |
+| `inhoud` | Text of the notice, may contain HTML. |
+| `startPublicatie` | Start of publication. Not checked by the app. |
+| `eindPublicatie` | End of publication. The app hides expired notices. |
+| `notificatieNiveau` | `INFO`, `POSITIVE`, `WARNING` or `ERROR`. Defaults to info. |
+| `notificatieType` | `Notificatie` (default), `Schermvullend` (shown the same as `Notificatie`) or `ItemMarkering`. |
+| `xpath` | Only used with `ItemMarkering`: the page element the notice is attached to. |
+ 
 </details>
 
 ### ICalendar: `GET /rest/v1/icalendar`
@@ -2122,7 +1847,7 @@ NONE
 
 ### Undocumented:
 - Schoolcommunicatie API's
-- Gesprekken API's (not in prod yet)
+- Gesprekken API's (releases 4 jan 2027)
 - `GET /rest/v1/leerlingadresseringen`
 - `GET /rest/v1/onderwijsopafstandperiodes/`
 - `GET /rest/v1/edurouteportaluserproduct/[id]`
